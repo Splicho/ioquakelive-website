@@ -36,7 +36,7 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="mx-auto w-full max-w-[1920px] scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-28"
+      className="mx-auto w-full max-w-[1920px] scroll-mt-24 bg-background px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-28"
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
         <div className="flex max-w-md flex-col gap-4">

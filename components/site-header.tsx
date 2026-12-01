@@ -3,54 +3,45 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUpRight, ChevronDown, Download, Menu, X } from "lucide-react"
+import { ChevronDown, Download, Menu, X } from "lucide-react"
 
 import { SiteLogo } from "@/components/site-logo"
 import { Button, LinkButton } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
-import {
-  DropdownMenu,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Linux, MacOS, Windows } from "@/components/ui/icon"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import type { DownloadLinks } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 
 export const siteNav = [
-  { label: "Blog", href: "/blog" },
-  { label: "Download", href: "/download" },
-  { label: "Features", href: "/features" },
-  { label: "Changelogs", href: "/changelogs" },
-  { label: "Community", href: "/community" },
-] as const
-
-const socialLinks = [
-  { label: "Discord", href: "https://discord.gg/ioquake" },
+  { label: "Blog", href: "/blog", external: false },
+  { label: "Download", href: "/download", external: false },
+  { label: "Changelogs", href: "/changelogs", external: false },
+  {
+    label: "Community",
+    href: "https://community.ioquakelive.com",
+    external: true,
+  },
 ] as const
 
 const downloadTargets = [
   {
     id: "windows",
     label: "Windows",
-    href: "/download?platform=windows",
     requirements: "Windows 10 and 11, x64",
     icon: Windows,
   },
   {
     id: "macos",
     label: "macOS",
-    href: "/download?platform=macos",
-    requirements: "macOS 12 or later, Universal",
+    requirements: "macOS 12 or later",
     icon: MacOS,
   },
   {
     id: "linux",
     label: "Linux",
-    href: "/download?platform=linux",
-    requirements: "Linux x64, AppImage",
+    requirements: "Linux x86_64, zip",
     icon: Linux,
   },
 ] as const
@@ -59,7 +50,7 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SiteHeader() {
+export function SiteHeader({ downloads }: { downloads?: DownloadLinks }) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -91,6 +82,8 @@ export function SiteHeader() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noreferrer" : undefined}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "inline-flex h-9 items-center rounded-3xl px-3.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
@@ -102,35 +95,6 @@ export function SiteHeader() {
                 </li>
               )
             })}
-
-            <li>
-              <DropdownMenuTrigger>
-                <Button
-                  variant="ghost"
-                  className="gap-1 rounded-3xl px-3.5 text-sm font-medium text-muted-foreground"
-                >
-                  Socialize
-                  <ChevronDown aria-hidden="true" />
-                </Button>
-
-                <DropdownMenu placement="bottom">
-                  <DropdownMenuGroup>
-                    {socialLinks.map((link) => (
-                      <DropdownMenuItem
-                        key={link.label}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        textValue={link.label}
-                      >
-                        {link.label}
-                        <ArrowUpRight aria-hidden="true" className="ml-auto" />
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuGroup>
-                </DropdownMenu>
-              </DropdownMenuTrigger>
-            </li>
           </ul>
         </nav>
 
@@ -185,26 +149,35 @@ export function SiteHeader() {
                     })}
                   </TabsList>
 
-                  {downloadTargets.map((target) => (
-                    <TabsContent
-                      key={target.id}
-                      id={target.id}
-                      className="flex flex-col gap-3"
-                    >
-                      <LinkButton
-                        href={target.href}
-                        variant="gradient"
-                        size="lg"
-                        className="h-11 w-full"
+                  {downloadTargets.map((target) => {
+                    const link = downloads?.[target.id]
+
+                    return (
+                      <TabsContent
+                        key={target.id}
+                        id={target.id}
+                        className="flex flex-col gap-3"
                       >
-                        <Download data-icon="inline-start" aria-hidden="true" />
-                        Download for {target.label}
-                      </LinkButton>
-                      <p className="text-center text-xs text-muted-foreground">
-                        {target.requirements}
-                      </p>
-                    </TabsContent>
-                  ))}
+                        <LinkButton
+                          href={link?.href ?? `/download?platform=${target.id}`}
+                          variant="gradient"
+                          size="lg"
+                          className="h-11 w-full"
+                        >
+                          <Download
+                            data-icon="inline-start"
+                            aria-hidden="true"
+                          />
+                          {link
+                            ? `Download for ${target.label}`
+                            : "View download options"}
+                        </LinkButton>
+                        <p className="text-center text-xs text-muted-foreground">
+                          {target.requirements}
+                        </p>
+                      </TabsContent>
+                    )
+                  })}
                 </Tabs>
               </Popover>
             </PopoverTrigger>
@@ -241,6 +214,8 @@ export function SiteHeader() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noreferrer" : undefined}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={cn(
@@ -253,25 +228,6 @@ export function SiteHeader() {
                   </li>
                 )
               })}
-
-              <li className="mt-1 border-t border-border/70 pt-2">
-                <p className="px-3 pb-1 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                  Socialize
-                </p>
-                {socialLinks.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                  >
-                    {link.label}
-                    <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </Link>
-                ))}
-              </li>
             </ul>
           </nav>
         </div>

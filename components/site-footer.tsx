@@ -1,10 +1,28 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
 import { SiteLogo } from "@/components/site-logo"
 
 const REPO_URL = "https://github.com/Splicho/ioquakelive"
-const DISCORD_URL = "https://discord.gg/ioquake"
+const COMMUNITY_URL = "https://community.ioquakelive.com"
+
+const partners = [
+  {
+    label: "QLTracker",
+    href: "https://qltracker.com",
+    logo: "/images/partners/qltracker.png",
+    width: 96,
+    height: 96,
+  },
+  {
+    label: "ioquake3",
+    href: "https://ioquake3.org",
+    logo: "/images/partners/ioquake3.webp",
+    width: 150,
+    height: 150,
+  },
+]
 
 type FooterLink = { label: string; href: string; external?: boolean }
 
@@ -21,12 +39,7 @@ const footerLinks: { title: string; links: FooterLink[] }[] = [
   },
   {
     title: "Community",
-    links: [
-      { label: "Community", href: "/community" },
-      { label: "Contributors", href: "/#contributors" },
-      { label: "Discord", href: DISCORD_URL, external: true },
-      { label: "GitHub", href: REPO_URL, external: true },
-    ],
+    links: [{ label: "Community", href: COMMUNITY_URL, external: true }],
   },
   {
     title: "Resources",
@@ -62,15 +75,6 @@ export function SiteFooter() {
 
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href={DISCORD_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground"
-              >
-                Discord
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
-              </a>
-              <a
                 href={REPO_URL}
                 target="_blank"
                 rel="noreferrer"
@@ -82,7 +86,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:gap-x-16">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-8">
             {footerLinks.map((group) => (
               <div key={group.title} className="flex flex-col gap-3">
                 <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
@@ -104,13 +108,41 @@ export function SiteFooter() {
                 </ul>
               </div>
             ))}
+
+            <div className="flex flex-col items-center gap-3 text-center">
+              <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+                Partners
+              </p>
+              <ul className="flex flex-col items-center gap-3">
+                {partners.map((partner) => (
+                  <li key={partner.href}>
+                    <a
+                      href={partner.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={partner.label}
+                      title={partner.label}
+                      className="block transition-opacity hover:opacity-80"
+                    >
+                      <Image
+                        src={partner.logo}
+                        alt=""
+                        width={partner.width}
+                        height={partner.height}
+                        loading="lazy"
+                        className="size-6 object-contain"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-border/70 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} ioquakelive. Source code under
-            GPL-2.0.
+            © {new Date().getFullYear()} ioquakelive. Source code under GPL-2.0.
           </p>
           <p>
             Quake Live and its assets belong to id Software. Not affiliated with
