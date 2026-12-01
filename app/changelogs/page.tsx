@@ -78,9 +78,13 @@ async function getEntries(): Promise<ChangelogEntry[]> {
     })
   )
 
-  return entries.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  )
+  return entries.sort((a, b) => {
+    const byDate = new Date(b.date).getTime() - new Date(a.date).getTime()
+
+    if (byDate !== 0) return byDate
+
+    return b.version.localeCompare(a.version, undefined, { numeric: true })
+  })
 }
 
 export default async function ChangelogPage() {

@@ -68,7 +68,7 @@ export function SiteHeader({ downloads }: { downloads?: DownloadLinks }) {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background">
       <div className="mx-auto grid h-16 w-full max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:gap-4 sm:px-6 lg:h-20 lg:gap-8 lg:px-10">
-        <SiteLogo className="col-start-1 justify-self-start" />
+        <SiteLogo showWordmark className="col-start-1 justify-self-start" />
 
         <nav
           aria-label="Primary"

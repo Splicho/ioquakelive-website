@@ -3,13 +3,19 @@ import Link from "next/link"
 
 import { cn } from "@/lib/utils"
 
-export function SiteLogo({ className }: { className?: string }) {
+export function SiteLogo({
+  className,
+  showWordmark = false,
+}: {
+  className?: string
+  showWordmark?: boolean
+}) {
   return (
     <Link
       href="/"
-      aria-label="ioquake live home"
+      aria-label="ioquakelive home"
       className={cn(
-        "group flex shrink-0 items-center rounded-[10px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:rounded-[11px]",
+        "group flex shrink-0 items-center gap-2.5 rounded-[10px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:gap-3 sm:rounded-[11px]",
         className
       )}
     >
@@ -31,6 +37,12 @@ export function SiteLogo({ className }: { className?: string }) {
           className="relative h-6 w-auto drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] sm:h-7"
         />
       </span>
+
+      {showWordmark ? (
+        <span className="hidden font-heading text-base font-semibold tracking-tight whitespace-nowrap min-[360px]:inline sm:text-lg">
+          ioquakelive
+        </span>
+      ) : null}
     </Link>
   )
 }

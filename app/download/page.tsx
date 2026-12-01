@@ -1,12 +1,9 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { ArrowUpRight, Download as DownloadIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { LinkButton } from "@/components/ui/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -42,8 +39,6 @@ export const metadata: Metadata = {
     images: [OG_IMAGE.url],
   },
 }
-
-const REPO_URL = "https://github.com/Splicho/ioquakelive"
 
 function formatSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
@@ -110,7 +105,6 @@ export default async function DownloadPage() {
       label: "Windows",
       note: "Windows 10 and 11",
       icon: Windows,
-      sourceHref: `${REPO_URL}#building-from-source`,
       assets: assets.filter((asset) => /windows/i.test(asset.name)),
     },
     {
@@ -118,7 +112,6 @@ export default async function DownloadPage() {
       label: "macOS",
       note: "macOS 12 or later",
       icon: MacOS,
-      sourceHref: `${REPO_URL}#macos`,
       assets: assets.filter((asset) => /macos|darwin|osx/i.test(asset.name)),
     },
     {
@@ -126,7 +119,6 @@ export default async function DownloadPage() {
       label: "Linux",
       note: "x86_64 and ARM64",
       icon: Linux,
-      sourceHref: `${REPO_URL}#building-from-source`,
       assets: assets.filter((asset) => /linux/i.test(asset.name)),
     },
   ]
@@ -170,11 +162,6 @@ export default async function DownloadPage() {
                     <CardDescription>{platform.note}</CardDescription>
                   </div>
                 </div>
-                <CardAction>
-                  <Badge variant="secondary" className="h-6 px-2.5">
-                    {release.tag_name}
-                  </Badge>
-                </CardAction>
               </CardHeader>
 
               <CardContent className="flex flex-col gap-2">
@@ -210,16 +197,7 @@ export default async function DownloadPage() {
                   ))
                 ) : (
                   <div className="rounded-2xl border border-dashed border-border/70 p-4 text-sm leading-relaxed text-muted-foreground">
-                    No prebuilt build in this release.{" "}
-                    <Link
-                      href={platform.sourceHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
-                    >
-                      Build from source
-                    </Link>
-                    .
+                    No prebuilt build in this release.
                   </div>
                 )}
               </CardContent>

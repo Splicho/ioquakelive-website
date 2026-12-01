@@ -61,12 +61,7 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-[1920px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-12 py-14 lg:flex-row lg:justify-between lg:gap-20 lg:py-20">
           <div className="flex max-w-sm flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <SiteLogo />
-              <span className="font-heading text-lg font-semibold tracking-tight">
-                ioquake live
-              </span>
-            </div>
+            <SiteLogo showWordmark />
 
             <p className="text-sm leading-relaxed text-muted-foreground">
               An open-source implementation of Quake Live build 1069, built on
