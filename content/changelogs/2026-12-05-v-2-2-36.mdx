@@ -1,0 +1,24 @@
+---
+title: "Colour Blind Modes, Working Add Bot Picker"
+date: "2026-12-05"
+version: "v2.2.36"
+summary: "Protanopia, deuteranopia and tritanopia correction under Video settings, a crosshair Reset button that actually resets, and a bot picker that stops reporting invalid bot numbers."
+---
+
+## Colour blind modes
+
+**Settings → Video** now has **Colour Blind Mode** (Off, Protanopia, Deuteranopia, Tritanopia) and a **Colour Blind Strength** slider from 0 to 100, defaulting to full strength.
+
+The correction is applied to the whole rendered frame — the world, the HUD and the menus — through the renderer's colour pass, so it covers everything rather than only team colours. It uses the standard LMS-based daltonisation: the missing cone's error is worked out and shifted into the channels the deficiency can still tell apart, then blended against the untouched image by the strength value, so 0% is exactly the original picture.
+
+Both OpenGL renderers are supported and the change applies live, no restart needed. Console equivalents are `r_colorBlind` (0–3) and `r_colorBlindStrength` (0–100), and `help r_colorBlind` lists the modes. The Vulkan renderer is not covered yet — its final pass is built from precompiled shaders with specialisation constants, so it needs separate work.
+
+## Crosshair builder Reset
+
+The Reset button on the crosshair tab did reset the cvars, but the page kept its own copy of every value: the fields, the sliders and the preview all kept showing what they had loaded when the tab opened, so it looked like the button did nothing. Reset now applies immediately and reloads the values into the page, and the per-row reset buttons behave the same way.
+
+## "Invalid bot number: 35" when adding a bot
+
+The Add Bot picker cycled two slots past the end of the bot list. There are 34 bots, so that last slot was index 35, and the label and the add action then asked for a bot that does not exist. Cycling now stays on real bots and wraps from the last back to the first.
+
+Team game types also sent a player-model name taken from the character list instead of the bot name, which the server cannot resolve — Angel's model, for example, is `lucy/angel`, not `Angel`. Add Bot now sends the bot name in every game type.
