@@ -1,0 +1,16 @@
+---
+title: "Duel Server Crash Fix"
+date: "2026-12-09"
+version: "v2.2.37"
+summary: "A crash that hit the moment you joined a duel server is fixed: the duel health and armor bar read past the end of the client info array while the connection was still being set up."
+---
+
+## Duel servers no longer crash on join
+
+Clicking **Join game** on a duel server could crash the client instantly, with nothing in the console and no error dialog — the game just disappeared.
+
+The crash was in the duel HUD. The health and armor bar takes the two duel players from the `CS_CLIENTNUM1STPLAYER` / `CS_CLIENTNUM2NDPLAYER` configstrings, then reads their health and armor through the client info array. While a connection is still being set up those configstrings are empty or stale, so the entity they point at is not a player yet and the client number stored in it can be anything. Indexing the client info array with that number read far past the end of the array and took the client down, which is why only duel servers were affected — that bar is the only place using that data.
+
+The bar now checks everything before it reads anything: the game snapshot must exist, the duel player's entity slot must be inside the entity limit, the entity must still have the player type bits, and its client number must be inside the client limit before the client info array is touched. If any of those is not true it skips drawing for that frame instead of reading out of bounds.
+
+If you were crashing on duel servers in 2.2.36, this is the fix — nothing else changed in this release.
