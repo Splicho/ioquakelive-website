@@ -1,0 +1,28 @@
+---
+title: "Screen Damage, Fullbright Maps and Console Fixes"
+date: "2026-12-11"
+version: "v2.2.38"
+summary: "Screen damage works with blood off and cg_kickScale 0, fullbright maps apply instantly, the console scales past 1, and it no longer starts with a caret."
+---
+
+## Screen damage works again
+
+The coloured damage flash could stay invisible even with `cg_screenDamage` and `cg_screenDamageAlpha` set. There were three causes:
+
+- the flash was skipped entirely when `cg_blood` was 0;
+- `cg.damageValue` was calculated after `cg_kickScale` was applied, so `cg_kickScale 0` left it at zero and the flash never drew;
+- with Q3 gore enabled the code could choose the blood shader even when that shader was not available.
+
+The flash no longer depends on blood, uses the raw damage amount for its size, falls back to the normal damage shader, and now respects the self and team colours even when the enemy colour is unset. Enemy, self and team hits all draw the configured vignette.
+
+## Fullbright Maps
+
+`r_fullbright` was already in the renderer, but it was latched and only changed the lighting on the next map load. The white lightmap is now bound at draw time, so **Settings → Video → Fullbright Maps** applies instantly and turns off cleanly. It only affects map surfaces; the fullbright weapon and enemy-model settings are separate.
+
+## Console scale
+
+`con_scale` was capped at 1.0. The range is now 0.5 to 3.0, so the console can be scaled up on high-resolution displays.
+
+## Console no longer starts with a caret
+
+Opening the console with the `^` key on German layouts left the dead-key character pending, so the first command looked like `^f`. The console now swallows the toggle character once when it opens, including the dead-key prefix, and the input field starts clean.
