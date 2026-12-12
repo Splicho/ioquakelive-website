@@ -1,0 +1,33 @@
+---
+title: "Depth Haze and a Renderer Switch"
+date: "2026-12-12"
+version: "v2.2.39"
+summary: "A depth-driven distance haze for OpenGL 2, a Renderer option in Video settings, and haze controls that only appear when they can actually do something."
+---
+
+## Depth haze
+
+A new distance fog for the OpenGL 2 renderer. It reads how far away each pixel is and blends a tint over the view, so far geometry washes out and the near field stays clear. If you have ever exported a depth layer from a demo and overlaid it in an editor at low opacity, this is that look, done in the engine.
+
+It is a single full-screen pass after the scene is drawn, so it does not cost what a volumetric effect would. It is **off by default** and nothing changes until you turn it on:
+
+| Setting | Default | What it does |
+|---|---|---|
+| Depth Haze | Off | Turns the effect on |
+| Depth Haze Amount | 0.20 | How strong the haze gets |
+| Depth Haze Start | 0 | Distance where the haze begins |
+| Depth Haze Distance | 1600 | Distance where it reaches full strength |
+
+`0.15` to `0.25` is the subtle range. If a large map never seems to reach full haze, raise **Depth Haze Distance**; if nearby walls go flat, raise **Depth Haze Start**.
+
+All four apply immediately while you drag them, so you can tune them in the map you are actually playing. They are also available as `r_depthHaze`, `r_depthHazeAmount`, `r_depthHazeNear` and `r_depthHazeFar`.
+
+## Renderer can be switched from settings
+
+**Settings → Video → Renderer** now offers OpenGL 1 and OpenGL 2, so you no longer have to edit `cl_renderer` by hand.
+
+The change is applied by **Apply video settings**, because the renderer can only be swapped during a video restart. Vulkan is not listed: it is chosen by the separate `-vulkan` executable, not by this setting.
+
+## Depth haze settings only show up where they work
+
+The depth haze controls are part of the OpenGL 2 post-processing chain, so they only exist in the menu while OpenGL 2 is the active renderer. On OpenGL 1 the rows are absent rather than greyed out, so the list closes up and keyboard navigation skips straight past them.
