@@ -1,0 +1,35 @@
+---
+title: "Film Look, Depth of Field, Water Refraction and Player Shadows"
+date: "2026-12-13"
+version: "v2.2.40"
+summary: "Four optional OpenGL 2 visual effects, sun shadows on stock maps, and fixes for the macOS Vulkan crash, demo seeking and r_ssao."
+---
+
+## Optional OpenGL 2 visuals
+
+Four new effects, all **off by default**, each with its own settings under **Settings → Video**. The passes only get created when you enable them, so leaving them off costs you nothing.
+
+- **Film look** — contrast, saturation, split toning, sharpen, vignette, animated grain with a grain size, and chromatic aberration. It grades the 3D view only, so the HUD stays crisp.
+- **Depth of field** — blurs the view away from the focus distance, with an auto focus option.
+- **Water refraction** — bends the view through water, and it works on stock water without map changes.
+- **Projected player shadows** — soft shadows cast by players and items onto the map, replacing the round blob while they are active.
+
+Every one of them takes `0` off, `1` always and `2` demos only, so a movie look can stay out of the way while you play.
+
+Some options that had no menu entry are now in there as well: dynamic lights, HDR, tone mapping, auto exposure, sun rays, OpenGL 2 MSAA and SSAO.
+
+## Sun shadows on stock maps
+
+`r_sunShadows` can now cast shadows from `q3map_sun` light on maps that were never built for it. There is one limitation worth knowing: sunlight is baked into the lightmaps together with lamp light, so it cannot be isolated properly. Indoors, where a roof blocks the sun, the whole room gets darker. It is off by default and opt-in.
+
+## Fixes
+
+**macOS Vulkan crash.** `vid_restart` or quitting could crash on macOS because a string owned by SDL3 was freed twice.
+
+**Demo seeking.** Long forward seeks could lose teams, scores and round times, because they overflowed the reliable command buffer. Seeking now advances one second of demo per frame.
+
+**`r_ssao` black screen.** Ambient occlusion needed `r_depthPrepass` to be set as well, or the screen went black. SSAO and sun shadows now imply the depth prepass without changing your own settings.
+
+## Documentation
+
+The README now has Fedora build instructions, and `install-macos.sh` can build, package, ad-hoc sign and install `ioquakelive.app` on Apple Silicon.
