@@ -107,7 +107,7 @@ export function SiteHeader({
         </nav>
 
         <div className="col-start-3 flex items-center gap-1 justify-self-end">
-          <ButtonGroup aria-label="Download openql">
+          <ButtonGroup aria-label="Download OpenQL">
             <LinkButton
               href="/download"
               variant="gradient"

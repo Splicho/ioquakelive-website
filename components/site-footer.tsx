@@ -136,9 +136,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-border/70 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} openql. Source code under GPL-2.0.
-          </p>
+          <p>© {new Date().getFullYear()} OpenQL. Source code under GPL-2.0.</p>
           <p>
             Quake Live and its assets belong to id Software. Not affiliated with
             id Software.
