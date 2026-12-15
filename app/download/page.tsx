@@ -41,12 +41,6 @@ export const metadata: Metadata = {
   },
 }
 
-const releaseDateFormatter = new Intl.DateTimeFormat("en", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-})
-
 function formatSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
@@ -76,6 +70,12 @@ type Platform = {
   assets: ReleaseAsset[]
 }
 
+type PreviewDownloads = {
+  tag: string
+  htmlUrl: string
+  platforms: Platform[]
+} | null
+
 function buildPlatforms(assets: ReleaseAsset[]): Platform[] {
   const sorted = sortAssets(assets)
 
@@ -104,11 +104,42 @@ function buildPlatforms(assets: ReleaseAsset[]): Platform[] {
   ]
 }
 
-function PlatformCards({ platforms }: { platforms: Platform[] }) {
+function AssetRow({ asset }: { asset: ReleaseAsset }) {
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-background p-3">
+      <div className="flex min-w-0 flex-col">
+        <span className="text-sm font-medium">{archLabel(asset.name)}</span>
+        <span className="truncate text-xs text-muted-foreground">
+          {formatSize(asset.size)} · {assetExtension(asset.name)}
+        </span>
+      </div>
+
+      <LinkButton
+        href={asset.browser_download_url}
+        variant="secondary"
+        size="sm"
+        className="h-8 shrink-0 px-3"
+      >
+        <DownloadIcon data-icon="inline-start" aria-hidden="true" />
+        Download
+      </LinkButton>
+    </div>
+  )
+}
+
+function PlatformCards({
+  platforms,
+  preview,
+}: {
+  platforms: Platform[]
+  preview: PreviewDownloads
+}) {
   return (
     <div className="mt-10 grid gap-4 lg:grid-cols-3">
       {platforms.map((platform) => {
         const Icon = platform.icon
+        const previewAssets =
+          preview?.platforms.find((item) => item.id === platform.id)?.assets ?? []
 
         return (
           <Card key={platform.id} className="h-full rounded-3xl">
@@ -127,38 +158,36 @@ function PlatformCards({ platforms }: { platforms: Platform[] }) {
             <CardContent className="flex flex-col gap-2">
               {platform.assets.length > 0 ? (
                 platform.assets.map((asset) => (
-                  <div
-                    key={asset.name}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-background p-3"
-                  >
-                    <div className="flex min-w-0 flex-col">
-                      <span className="text-sm font-medium">
-                        {archLabel(asset.name)}
-                      </span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        {formatSize(asset.size)} · {assetExtension(asset.name)}
-                      </span>
-                    </div>
-
-                    <LinkButton
-                      href={asset.browser_download_url}
-                      variant="secondary"
-                      size="sm"
-                      className="h-8 shrink-0 px-3"
-                    >
-                      <DownloadIcon
-                        data-icon="inline-start"
-                        aria-hidden="true"
-                      />
-                      Download
-                    </LinkButton>
-                  </div>
+                  <AssetRow key={asset.name} asset={asset} />
                 ))
               ) : (
                 <div className="rounded-2xl border border-dashed border-border/70 p-4 text-sm leading-relaxed text-muted-foreground">
                   No prebuilt build in this release.
                 </div>
               )}
+
+              {preview && previewAssets.length > 0 ? (
+                <div className="mt-2 flex flex-col gap-2 border-t border-border/70 pt-3">
+                  <p className="flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-amber-400"
+                    />
+                    Preview
+                    <a
+                      href={preview.htmlUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="normal-case tracking-normal underline-offset-4 hover:underline"
+                    >
+                      {preview.tag}
+                    </a>
+                  </p>
+                  {previewAssets.map((asset) => (
+                    <AssetRow key={asset.name} asset={asset} />
+                  ))}
+                </div>
+              ) : null}
             </CardContent>
           </Card>
         )
@@ -208,7 +237,13 @@ export default async function DownloadPage() {
   }
 
   const platforms = buildPlatforms(release.assets)
-  const previewPlatforms = preview ? buildPlatforms(preview.assets) : []
+  const previewDownloads: PreviewDownloads = preview
+    ? {
+        tag: preview.tag_name,
+        htmlUrl: preview.html_url,
+        platforms: buildPlatforms(preview.assets),
+      }
+    : null
 
   return (
     <section className="mx-auto w-full max-w-[1920px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
@@ -226,50 +261,12 @@ export default async function DownloadPage() {
         </h1>
 
         <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          Download the latest stable build for Windows, macOS and Linux. Preview
-          builds are below if you want to test what is coming next.
+          Download the latest stable build for Windows, macOS and Linux. Each
+          card also lists the latest preview build below the stable one.
         </p>
       </div>
 
-      <PlatformCards platforms={platforms} />
-
-      {preview ? (
-        <div className="mt-20 flex flex-col">
-          <div className="flex max-w-2xl flex-col gap-4">
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-              <span
-                aria-hidden="true"
-                className="size-1.5 rounded-full bg-amber-400"
-              />
-              Preview
-            </p>
-
-            <h2 className="font-heading text-3xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-4xl">
-              Try the latest preview.
-            </h2>
-
-            <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-              Experimental build — it may be rough and is not the stable release.
-              {preview.tag_name} was published{" "}
-              {releaseDateFormatter.format(new Date(preview.published_at))}.
-            </p>
-          </div>
-
-          <PlatformCards platforms={previewPlatforms} />
-
-          <LinkButton
-            href={preview.html_url}
-            target="_blank"
-            rel="noreferrer"
-            variant="secondary"
-            size="sm"
-            className="mt-4 h-8 w-fit px-3"
-          >
-            Preview release notes
-            <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-          </LinkButton>
-        </div>
-      ) : null}
+      <PlatformCards platforms={platforms} preview={previewDownloads} />
     </section>
   )
 }
