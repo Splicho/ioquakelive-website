@@ -10,16 +10,16 @@ type GithubContributor = {
   html_url: string
 }
 
-const REPO_URL = "https://github.com/Splicho/ioquakelive"
+const REPO_URL = "https://github.com/Splicho/openql"
 
 async function getContributors(): Promise<GithubContributor[]> {
   try {
     const response = await fetch(
-      "https://api.github.com/repos/Splicho/ioquakelive/contributors?per_page=100",
+      "https://api.github.com/repos/Splicho/openql/contributors?per_page=100",
       {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "ioquakelive-website",
+          "User-Agent": "openql-website",
         },
         next: { revalidate: 3600 },
       }
@@ -59,7 +59,7 @@ export async function Contributors() {
         </h2>
 
         <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          ioquakelive is open source. Everyone who has committed to the
+          openql is open source. Everyone who has committed to the
           repository, past and present.
         </p>
 

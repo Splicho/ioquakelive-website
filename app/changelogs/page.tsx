@@ -11,22 +11,22 @@ import { OG_IMAGE, SITE_NAME } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "Every ioquakelive release, with the fixes, features and changes that shipped in it.",
+    "Every openql release, with the fixes, features and changes that shipped in it.",
   alternates: { canonical: "/changelogs" },
   openGraph: {
     type: "website",
     url: "/changelogs",
     siteName: SITE_NAME,
-    title: "ioquakelive changelog",
+    title: "openql changelog",
     description:
-      "Every ioquakelive release, with the fixes, features and changes that shipped in it.",
+      "Every openql release, with the fixes, features and changes that shipped in it.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ioquakelive changelog",
+    title: "openql changelog",
     description:
-      "Every ioquakelive release, with the fixes, features and changes that shipped in it.",
+      "Every openql release, with the fixes, features and changes that shipped in it.",
     images: [OG_IMAGE.url],
   },
 }
@@ -106,7 +106,7 @@ export default async function ChangelogPage() {
         </h1>
 
         <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          Every ioquakelive build, with the features, fixes and smaller changes
+          Every openql build, with the features, fixes and smaller changes
           that went into it.
         </p>
       </div>

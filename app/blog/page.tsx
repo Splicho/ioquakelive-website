@@ -5,20 +5,20 @@ import { OG_IMAGE, SITE_NAME } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Project announcements and updates from the ioquakelive team.",
+  description: "Project announcements and updates from the openql team.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     url: "/blog",
     siteName: SITE_NAME,
-    title: "ioquakelive announcements",
-    description: "Project announcements and updates from the ioquakelive team.",
+    title: "openql announcements",
+    description: "Project announcements and updates from the openql team.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ioquakelive announcements",
-    description: "Project announcements and updates from the ioquakelive team.",
+    title: "openql announcements",
+    description: "Project announcements and updates from the openql team.",
     images: [OG_IMAGE.url],
   },
 }
@@ -40,7 +40,7 @@ export default function BlogPage() {
         </h1>
 
         <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          Updates and announcements from the ioquakelive team.
+          Updates and announcements from the openql team.
         </p>
       </div>
 

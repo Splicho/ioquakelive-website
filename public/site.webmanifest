@@ -1,6 +1,6 @@
 {
-  "name": "ioquakelive",
-  "short_name": "ioquakelive",
+  "name": "openql",
+  "short_name": "openql",
   "description": "An open-source implementation of Quake Live build 1069, built on the ioquake3 engine.",
   "lang": "en",
   "start_url": "/",

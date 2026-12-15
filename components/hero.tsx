@@ -7,11 +7,11 @@ import { Linux, MacOS, Windows } from "@/components/ui/icon"
 async function getLatestRelease(): Promise<string | null> {
   try {
     const response = await fetch(
-      "https://api.github.com/repos/Splicho/ioquakelive/releases/latest",
+      "https://api.github.com/repos/Splicho/openql/releases/latest",
       {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "ioquakelive-website",
+          "User-Agent": "openql-website",
         },
         next: { revalidate: 3600 },
       }
@@ -78,7 +78,7 @@ export async function Hero() {
             </LinkButton>
 
             <LinkButton
-              href="https://github.com/Splicho/ioquakelive"
+              href="https://github.com/Splicho/openql"
               target="_blank"
               rel="noreferrer"
               variant="secondary"

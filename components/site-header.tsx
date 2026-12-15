@@ -20,7 +20,7 @@ export const siteNav = [
   { label: "Changelogs", href: "/changelogs", external: false },
   {
     label: "Community",
-    href: "https://community.ioquakelive.com",
+    href: "https://community.openql.net",
     external: true,
   },
 ] as const
@@ -99,7 +99,7 @@ export function SiteHeader({ downloads }: { downloads?: DownloadLinks }) {
         </nav>
 
         <div className="col-start-3 flex items-center gap-1 justify-self-end">
-          <ButtonGroup aria-label="Download ioquake">
+          <ButtonGroup aria-label="Download openql">
             <LinkButton
               href="/download"
               variant="gradient"

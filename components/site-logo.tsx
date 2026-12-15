@@ -13,7 +13,7 @@ export function SiteLogo({
   return (
     <Link
       href="/"
-      aria-label="ioquakelive home"
+      aria-label="openql home"
       className={cn(
         "group flex shrink-0 items-center gap-2.5 rounded-[10px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:gap-3 sm:rounded-[11px]",
         className
@@ -40,7 +40,7 @@ export function SiteLogo({
 
       {showWordmark ? (
         <span className="hidden font-heading text-base font-semibold tracking-tight whitespace-nowrap min-[360px]:inline sm:text-lg">
-          ioquakelive
+          openql
         </span>
       ) : null}
     </Link>

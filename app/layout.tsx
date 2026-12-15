@@ -123,8 +123,8 @@ export default async function RootLayout({
         license: "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         sameAs: [
-          "https://github.com/Splicho/ioquakelive",
-          "https://community.ioquakelive.com",
+          "https://github.com/Splicho/openql",
+          "https://community.openql.net",
         ],
       },
     ],

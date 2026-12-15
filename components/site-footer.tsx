@@ -4,8 +4,8 @@ import { ArrowUpRight } from "lucide-react"
 
 import { SiteLogo } from "@/components/site-logo"
 
-const REPO_URL = "https://github.com/Splicho/ioquakelive"
-const COMMUNITY_URL = "https://community.ioquakelive.com"
+const REPO_URL = "https://github.com/Splicho/openql"
+const COMMUNITY_URL = "https://community.openql.net"
 
 const partners = [
   {
@@ -137,7 +137,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-2 border-t border-border/70 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} ioquakelive. Source code under GPL-2.0.
+            © {new Date().getFullYear()} openql. Source code under GPL-2.0.
           </p>
           <p>
             Quake Live and its assets belong to id Software. Not affiliated with

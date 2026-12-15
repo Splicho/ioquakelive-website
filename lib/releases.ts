@@ -22,12 +22,12 @@ export type DownloadLink = {
 
 export type DownloadLinks = Record<PlatformId, DownloadLink | null>
 
-const REPO_URL = "https://github.com/Splicho/ioquakelive"
+const REPO_URL = "https://github.com/Splicho/openql"
 
 export const RELEASES_URL = `${REPO_URL}/releases`
 
 const RELEASE_API_URL =
-  "https://api.github.com/repos/Splicho/ioquakelive/releases/latest"
+  "https://api.github.com/repos/Splicho/openql/releases/latest"
 
 const platformPatterns: Record<PlatformId, RegExp> = {
   windows: /windows/i,
@@ -40,7 +40,7 @@ export async function getLatestRelease(): Promise<Release | null> {
     const response = await fetch(RELEASE_API_URL, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "ioquakelive-website",
+        "User-Agent": "openql-website",
       },
       next: { revalidate: 300 },
     })

@@ -4,7 +4,7 @@ import { EXCLUDED_BLOG_TOPIC_IDS } from "@/lib/blog"
 import { SITE_URL } from "@/lib/seo"
 
 const DISCOURSE_CATEGORY_URL =
-  "https://community.ioquakelive.com/c/5/l/latest.json"
+  "https://community.openql.net/c/5/l/latest.json"
 
 type DiscourseTopic = {
   id: number
@@ -18,7 +18,7 @@ async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
     const response = await fetch(DISCOURSE_CATEGORY_URL, {
       headers: {
         Accept: "application/json",
-        "User-Agent": "ioquakelive-website",
+        "User-Agent": "openql-website",
       },
       next: { revalidate: 3600 },
     })

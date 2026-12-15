@@ -10,7 +10,7 @@ import { OG_IMAGE, SITE_URL } from "@/lib/seo"
 export const revalidate = 300
 
 const DISCOURSE_URL = (
-  process.env.DISCOURSE_URL ?? "https://community.ioquakelive.com"
+  process.env.DISCOURSE_URL ?? "https://community.openql.net"
 ).replace(/\/$/, "")
 
 type DiscourseTopicPost = {
@@ -37,7 +37,7 @@ async function getTopic(slug: string): Promise<DiscourseTopic | null> {
       {
         headers: {
           Accept: "application/json",
-          "User-Agent": "ioquakelive-website",
+          "User-Agent": "openql-website",
         },
         next: { revalidate: 300 },
       }
@@ -77,7 +77,7 @@ export async function generateMetadata({
     return { title: "Post not found", robots: { index: false, follow: false } }
   }
 
-  const description = `Read ${topic.title} on the ioquakelive blog.`
+  const description = `Read ${topic.title} on the openql blog.`
 
   return {
     title: topic.title,
@@ -126,11 +126,11 @@ export default async function BlogPostPage({
     author: {
       "@type": "Person",
       name: post.username,
-      url: `https://community.ioquakelive.com/u/${post.username}`,
+      url: `https://community.openql.net/u/${post.username}`,
     },
     publisher: {
       "@type": "Organization",
-      name: "ioquakelive",
+      name: "openql",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/web-app-manifest-512x512.png`,

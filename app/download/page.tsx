@@ -20,22 +20,22 @@ import { OG_IMAGE, SITE_NAME } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Download",
   description:
-    "Download the latest ioquakelive build for Windows, macOS and Linux.",
+    "Download the latest openql build for Windows, macOS and Linux.",
   alternates: { canonical: "/download" },
   openGraph: {
     type: "website",
     url: "/download",
     siteName: SITE_NAME,
-    title: "Download ioquakelive",
+    title: "Download openql",
     description:
-      "Download the latest ioquakelive build for Windows, macOS and Linux.",
+      "Download the latest openql build for Windows, macOS and Linux.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Download ioquakelive",
+    title: "Download openql",
     description:
-      "Download the latest ioquakelive build for Windows, macOS and Linux.",
+      "Download the latest openql build for Windows, macOS and Linux.",
     images: [OG_IMAGE.url],
   },
 }
@@ -135,7 +135,7 @@ export default async function DownloadPage() {
         </p>
 
         <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
-          Get ioquakelive.
+          Get openql.
         </h1>
 
         <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">

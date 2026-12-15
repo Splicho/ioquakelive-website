@@ -4,7 +4,7 @@ import type { BlogPost } from "@/lib/blog"
 import { EXCLUDED_BLOG_TOPIC_IDS } from "@/lib/blog"
 
 const DISCOURSE_URL = (
-  process.env.DISCOURSE_URL ?? "https://community.ioquakelive.com"
+  process.env.DISCOURSE_URL ?? "https://community.openql.net"
 ).replace(/\/$/, "")
 
 // Announcements

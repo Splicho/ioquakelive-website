@@ -77,7 +77,7 @@ export function BlogFeed() {
         <EmptyHeader>
           <EmptyTitle>Couldn&apos;t load the blog.</EmptyTitle>
           <EmptyDescription>
-            ioquakelive didn&apos;t respond. Try again in a moment.
+            openql didn&apos;t respond. Try again in a moment.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -98,7 +98,7 @@ export function BlogFeed() {
         <EmptyHeader>
           <EmptyTitle>No announcements yet.</EmptyTitle>
           <EmptyDescription>
-            Project announcements from the ioquakelive team will show up here.
+            Project announcements from the openql team will show up here.
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
