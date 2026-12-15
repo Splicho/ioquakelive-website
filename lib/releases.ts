@@ -11,6 +11,8 @@ export type Release = {
   name: string
   html_url: string
   published_at: string
+  prerelease: boolean
+  draft: boolean
   assets: ReleaseAsset[]
 }
 
@@ -28,6 +30,9 @@ export const RELEASES_URL = `${REPO_URL}/releases`
 
 const RELEASE_API_URL =
   "https://api.github.com/repos/Splicho/openql/releases/latest"
+
+const RELEASES_API_URL =
+  "https://api.github.com/repos/Splicho/openql/releases?per_page=30"
 
 const platformPatterns: Record<PlatformId, RegExp> = {
   windows: /windows/i,
@@ -48,6 +53,25 @@ export async function getLatestRelease(): Promise<Release | null> {
     if (!response.ok) return null
 
     return (await response.json()) as Release
+  } catch {
+    return null
+  }
+}
+
+export async function getLatestPrerelease(): Promise<Release | null> {
+  try {
+    const response = await fetch(RELEASES_API_URL, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "openql-website",
+      },
+      next: { revalidate: 300 },
+    })
+
+    if (!response.ok) return null
+
+    const releases = (await response.json()) as Release[]
+    return releases.find((release) => release.prerelease && !release.draft) ?? null
   } catch {
     return null
   }
