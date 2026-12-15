@@ -33,7 +33,7 @@ function unwrapLightbox(match: string, href: string, inner: string) {
 
   if (!img) return match
 
-  return withLightboxAttributes(img, href)
+  return `<div class="blog-image-frame">${withLightboxAttributes(img, href)}</div>`
 }
 
 export function cleanDiscourseHtml(html: string) {
@@ -41,6 +41,14 @@ export function cleanDiscourseHtml(html: string) {
 
   // Lightbox anchors can also appear without the wrapper div.
   cleaned = cleaned.replace(LIGHTBOX_ANCHOR, unwrapLightbox)
+
+  // Discourse puts the lightbox wrapper inside a paragraph. A div inside a
+  // paragraph is invalid HTML, so drop the paragraph when it only holds the
+  // image frame.
+  cleaned = cleaned.replace(
+    /<p>\s*(<div class="blog-image-frame">[\s\S]*?<\/div>)\s*<\/p>/gi,
+    "$1"
+  )
 
   return cleaned
 }
