@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { BlogPostBody } from "@/components/blog-post-body"
+import { cleanDiscourseHtml } from "@/lib/blog-html"
 import { EXCLUDED_BLOG_TOPIC_IDS } from "@/lib/blog"
 import { OG_IMAGE, SITE_URL } from "@/lib/seo"
 
@@ -181,10 +183,7 @@ export default async function BlogPostPage({
           </div>
         </header>
 
-        <div
-          className="typeset max-w-[42em] border-t border-border/70 pt-8"
-          dangerouslySetInnerHTML={{ __html: post.cooked }}
-        />
+        <BlogPostBody html={cleanDiscourseHtml(post.cooked)} />
       </div>
     </article>
   )
