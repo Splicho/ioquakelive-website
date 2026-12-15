@@ -7,7 +7,11 @@ import { QueryProvider } from "@/components/query-provider"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
-import { getDownloadLinks, getLatestRelease } from "@/lib/releases"
+import {
+  getDownloadLinks,
+  getLatestPrerelease,
+  getLatestRelease,
+} from "@/lib/releases"
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,
@@ -100,8 +104,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const release = await getLatestRelease()
+  const [release, preview] = await Promise.all([
+    getLatestRelease(),
+    getLatestPrerelease(),
+  ])
   const downloads = getDownloadLinks(release)
+  const previewDownloads = getDownloadLinks(preview)
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -152,7 +160,11 @@ export default async function RootLayout({
         <ThemeProvider>
           <QueryProvider>
             <div className="flex min-h-svh flex-col">
-              <SiteHeader downloads={downloads} />
+      <SiteHeader
+        downloads={downloads}
+        previewDownloads={previewDownloads}
+        previewVersion={preview?.tag_name}
+      />
               <main className="flex-1">{children}</main>
               <SiteFooter />
             </div>

@@ -50,7 +50,15 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SiteHeader({ downloads }: { downloads?: DownloadLinks }) {
+export function SiteHeader({
+  downloads,
+  previewDownloads,
+  previewVersion,
+}: {
+  downloads?: DownloadLinks
+  previewDownloads?: DownloadLinks
+  previewVersion?: string
+}) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -151,6 +159,7 @@ export function SiteHeader({ downloads }: { downloads?: DownloadLinks }) {
 
                   {downloadTargets.map((target) => {
                     const link = downloads?.[target.id]
+                    const previewLink = previewDownloads?.[target.id]
 
                     return (
                       <TabsContent
@@ -175,6 +184,31 @@ export function SiteHeader({ downloads }: { downloads?: DownloadLinks }) {
                         <p className="text-center text-xs text-muted-foreground">
                           {target.requirements}
                         </p>
+
+                        {previewLink ? (
+                          <div className="flex flex-col gap-2 border-t border-border/70 pt-3">
+                            <p className="flex items-center justify-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+                              <span
+                                aria-hidden="true"
+                                className="size-1.5 rounded-full bg-amber-400"
+                              />
+                              Preview
+                              {previewVersion ? ` ${previewVersion}` : ""}
+                            </p>
+                            <LinkButton
+                              href={previewLink.href}
+                              variant="secondary"
+                              size="sm"
+                              className="h-9 w-full"
+                            >
+                              <Download
+                                data-icon="inline-start"
+                                aria-hidden="true"
+                              />
+                              Preview for {target.label}
+                            </LinkButton>
+                          </div>
+                        ) : null}
                       </TabsContent>
                     )
                   })}
