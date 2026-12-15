@@ -12,10 +12,8 @@ export type BlogPost = {
   id: number
   slug: string
   title: string
+  excerpt: string
   url: string
   createdAt: string
-  replies: number
-  views: number
-  category: string | null
   author: BlogPostAuthor | null
 }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { LinkButton } from "@/components/ui/button"
 import { BlogPostBody } from "@/components/blog-post-body"
 import { cleanDiscourseHtml } from "@/lib/blog-html"
 import { EXCLUDED_BLOG_TOPIC_IDS } from "@/lib/blog"
@@ -27,8 +28,6 @@ type DiscourseTopic = {
   slug: string
   title: string
   created_at: string
-  views?: number
-  posts_count?: number
   post_stream?: { posts?: DiscourseTopicPost[] }
 }
 
@@ -117,7 +116,6 @@ export default async function BlogPostPage({
   if (!post) notFound()
 
   const avatar = avatarUrl(post.avatar_template)
-  const replies = Math.max((topic.posts_count ?? 1) - 1, 0)
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -151,13 +149,27 @@ export default async function BlogPostPage({
         }}
       />
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
-        <Link
-          href="/blog"
-          className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          Blog
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            href="/blog"
+            className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            Blog
+          </Link>
+
+          <LinkButton
+            href={`${DISCOURSE_URL}/t/${topic.slug}/${topic.id}`}
+            target="_blank"
+            rel="noreferrer"
+            variant="secondary"
+            size="sm"
+            className="h-9 shrink-0"
+          >
+            View on community
+            <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
+          </LinkButton>
+        </div>
 
         <header className="flex flex-col gap-4">
           <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
@@ -176,10 +188,6 @@ export default async function BlogPostPage({
               </AvatarFallback>
             </Avatar>
             <span>{post.username}</span>
-            <span aria-hidden="true">·</span>
-            <span>{topic.views ?? 0} views</span>
-            <span aria-hidden="true">·</span>
-            <span>{replies} replies</span>
           </div>
         </header>
 

@@ -20,10 +20,8 @@ type DiscourseTopic = {
   id: number
   title: string
   slug: string
-  posts_count?: number
-  views?: number
+  excerpt?: string
   created_at: string
-  category_id?: number
   posters?: DiscoursePoster[]
 }
 
@@ -34,9 +32,24 @@ type DiscourseUser = {
   avatar_template?: string
 }
 
-type DiscourseCategory = {
-  id: number
-  name: string
+function cleanExcerpt(value?: string) {
+  if (!value) return ""
+
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&hellip;/g, "…")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#x27;/gi, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&rsquo;/g, "’")
+    .replace(/&lsquo;/g, "‘")
+    .replace(/&ldquo;/g, "“")
+    .replace(/&rdquo;/g, "”")
+    .replace(/\s+/g, " ")
+    .trim()
 }
 
 export async function GET() {
@@ -50,16 +63,10 @@ export async function GET() {
   }
 
   try {
-    const [topicsResponse, categoriesResponse] = await Promise.all([
-      fetch(CATEGORY_TOPICS_URL, {
-        headers,
-        next: { revalidate: 300 },
-      }),
-      fetch(`${DISCOURSE_URL}/categories.json`, {
-        headers,
-        cache: "no-store",
-      }),
-    ])
+    const topicsResponse = await fetch(CATEGORY_TOPICS_URL, {
+      headers,
+      next: { revalidate: 300 },
+    })
 
     if (!topicsResponse.ok) {
       return NextResponse.json(
@@ -73,20 +80,8 @@ export async function GET() {
       users?: DiscourseUser[]
     }
 
-    const categoriesData = categoriesResponse.ok
-      ? ((await categoriesResponse.json()) as {
-          category_list?: { categories?: DiscourseCategory[] }
-        })
-      : {}
-
     const users = new Map(
       (topicsData.users ?? []).map((user) => [user.id, user])
-    )
-    const categories = new Map(
-      (categoriesData.category_list?.categories ?? []).map((category) => [
-        category.id,
-        category.name,
-      ])
     )
 
     const posts: BlogPost[] = (topicsData.topic_list?.topics ?? [])
@@ -109,13 +104,9 @@ export async function GET() {
           id: topic.id,
           slug: topic.slug,
           title: topic.title,
+          excerpt: cleanExcerpt(topic.excerpt),
           url: `${DISCOURSE_URL}/t/${topic.slug}/${topic.id}`,
           createdAt: topic.created_at,
-          replies: Math.max((topic.posts_count ?? 1) - 1, 0),
-          views: topic.views ?? 0,
-          category: topic.category_id
-            ? (categories.get(topic.category_id) ?? null)
-            : null,
           author: user
             ? {
                 username: user.username,

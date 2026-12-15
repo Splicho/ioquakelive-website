@@ -2,12 +2,10 @@
 
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
-import { Eye, Megaphone, MessageSquare, RefreshCw } from "lucide-react"
+import { ArrowUpRight, Megaphone, RefreshCw } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -38,19 +36,27 @@ export function BlogFeed() {
 
   if (isPending) {
     return (
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+      <div className="mt-10 border-t border-border/70 lg:mt-12">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Card key={index} className="h-56 rounded-3xl">
-            <CardHeader>
-              <Skeleton className="h-5 w-20" />
-              <Skeleton className="h-6 w-full" />
-              <Skeleton className="h-6 w-2/3" />
-            </CardHeader>
-            <CardContent className="mt-auto flex items-center justify-between">
-              <Skeleton className="h-8 w-28" />
-              <Skeleton className="h-4 w-20" />
-            </CardContent>
-          </Card>
+          <div
+            key={index}
+            className="grid gap-4 border-b border-border/70 px-4 py-8 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10 sm:px-6 lg:py-10"
+          >
+            <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2">
+              <Skeleton className="h-3 w-20" />
+              <Skeleton className="h-3 w-16" />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Skeleton className="h-7 w-4/5 max-w-xl" />
+              <Skeleton className="h-4 w-full max-w-2xl" />
+              <Skeleton className="h-4 w-2/3 max-w-xl" />
+              <div className="flex items-center gap-2 pt-1">
+                <Skeleton className="size-7 rounded-full" />
+                <Skeleton className="h-3 w-24" />
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     )
@@ -65,7 +71,7 @@ export function BlogFeed() {
         <EmptyHeader>
           <EmptyTitle>Couldn&apos;t load the blog.</EmptyTitle>
           <EmptyDescription>
-            openql didn&apos;t respond. Try again in a moment.
+            OpenQL didn&apos;t respond. Try again in a moment.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -86,7 +92,7 @@ export function BlogFeed() {
         <EmptyHeader>
           <EmptyTitle>No announcements yet.</EmptyTitle>
           <EmptyDescription>
-            Project announcements from the openql team will show up here.
+            Project announcements from the OpenQL team will show up here.
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -94,29 +100,33 @@ export function BlogFeed() {
   }
 
   return (
-    <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+    <div className="mt-10 border-t border-border/70 lg:mt-12">
       {posts.map((post) => (
         <Link
           key={post.id}
           href={`/blog/${post.slug}`}
-          className="group block h-full rounded-3xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="group grid gap-4 border-b border-border/70 px-4 py-8 transition-colors outline-none hover:bg-muted/20 focus-visible:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10 sm:px-6 lg:py-10"
         >
-          <Card className="h-full gap-5 rounded-3xl transition-colors group-hover:bg-muted/40">
-            <CardHeader>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                {post.category ? (
-                  <Badge variant="secondary">{post.category}</Badge>
-                ) : null}
-                <span>{dateFormatter.format(new Date(post.createdAt))}</span>
-              </div>
-              <CardTitle className="text-lg leading-snug group-hover:underline">
-                {post.title}
-              </CardTitle>
-            </CardHeader>
+          <div className="flex items-center gap-3 text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase sm:flex-col sm:items-start sm:gap-1.5">
+            <time dateTime={post.createdAt}>
+              {dateFormatter.format(new Date(post.createdAt))}
+            </time>
+          </div>
 
-            <CardContent className="mt-auto flex items-center justify-between gap-4">
-              <span className="flex min-w-0 items-center gap-2">
-                {post.author ? (
+          <div className="flex min-w-0 flex-col gap-3">
+            <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight text-balance transition-colors group-hover:text-[#309bff] sm:text-3xl">
+              {post.title}
+            </h2>
+
+            {post.excerpt ? (
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {post.excerpt}
+              </p>
+            ) : null}
+
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              {post.author ? (
+                <span className="flex min-w-0 items-center gap-2">
                   <Avatar size="sm">
                     <AvatarImage
                       src={post.author.avatar ?? undefined}
@@ -127,24 +137,18 @@ export function BlogFeed() {
                       {post.author.username.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                ) : null}
-                <span className="truncate text-xs text-muted-foreground">
-                  {post.author?.name || post.author?.username || "Community"}
+                  <span className="truncate">
+                    {post.author.name || post.author.username || "Community"}
+                  </span>
                 </span>
-              </span>
+              ) : null}
 
-              <span className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
-                <span className="inline-flex items-center gap-1">
-                  <MessageSquare aria-hidden="true" className="size-3.5" />
-                  {post.replies}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Eye aria-hidden="true" className="size-3.5" />
-                  {post.views}
-                </span>
-              </span>
-            </CardContent>
-          </Card>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </div>
+          </div>
         </Link>
       ))}
     </div>
