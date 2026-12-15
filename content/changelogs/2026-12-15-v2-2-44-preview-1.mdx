@@ -1,0 +1,36 @@
+---
+title: "Enhanced Graphics Preview"
+date: "2026-12-15"
+version: "v2.2.44-preview-1"
+summary: "Experimental pre-release of the enhanced-graphics branch: optional visual effects for videofrags — particles, smoke, gore, lighting, AO, SSR, lava and LUT grading."
+---
+
+## Optional visual effects for videofrags
+
+An experimental pre-release of the `j0n3/enhanced-graphics` branch: `main` at 2.2.43 plus PR #13. Nothing in it is enabled unless you turn it on, and it is not part of `main`.
+
+What is in it:
+
+- **Particles and smoke** — a new particle system with smoke volumes and fluid-style effects
+- **Gore** — blood and gore fluid/decals
+- **Lighting** — new light effects and ambient light effects
+- **AO** (ambient occlusion) — a new screen-space AO pass
+- **SSR** (screen-space reflections)
+- **Lava** — animated lava
+- **LUTs** — colour lookup table grading
+
+Plus the OpenGL 2 settings and README additions that go with them.
+
+## Also included from 2.2.43
+
+- The project is renamed to **OpenQL** / `openql`: new executable and archive names, window title, HUD, updater and Discord text
+- Home folder moved to `.openql` with automatic migration of the old `ioquakelive` folder
+- Chat balloons and reward icons above players are capped by `cg_poiMaxPixels`
+
+## Experimental notes
+
+- Based on `main` at 2.2.43 with PR #13 merged in.
+- This branch is **not main**; the PR is still under review and the effects are not considered finished.
+- Windows builds needed fixing to compile at all: missing MSVC project entries for the new sources and shaders, a `near` macro clash in `tr_smoke.c`, and a POSIX `CLOCK_MONOTONIC` call in cgame timing code. Those fixes are in the branch as separate commits.
+
+Treat this as a testing build: expect rough edges, and report anything broken.
