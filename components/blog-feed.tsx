@@ -17,25 +17,13 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
-import type { BlogPost } from "@/lib/blog"
+import { BLOG_POSTS_QUERY_KEY, fetchBlogPosts } from "@/lib/blog-query"
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
   day: "numeric",
   year: "numeric",
 })
-
-async function fetchPosts(): Promise<BlogPost[]> {
-  const response = await fetch("/api/blog")
-
-  if (!response.ok) {
-    throw new Error("The community is not responding.")
-  }
-
-  const data = (await response.json()) as { posts?: BlogPost[] }
-
-  return data.posts ?? []
-}
 
 export function BlogFeed() {
   const {
@@ -44,8 +32,8 @@ export function BlogFeed() {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["blog-posts"],
-    queryFn: fetchPosts,
+    queryKey: BLOG_POSTS_QUERY_KEY,
+    queryFn: fetchBlogPosts,
   })
 
   if (isPending) {

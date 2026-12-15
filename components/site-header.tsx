@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { ChevronDown, Download, Menu, X } from "lucide-react"
 
 import { SiteLogo } from "@/components/site-logo"
@@ -12,6 +13,7 @@ import { Linux, MacOS, Windows } from "@/components/ui/icon"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { DownloadLinks } from "@/lib/releases"
+import { BLOG_POSTS_QUERY_KEY, fetchBlogPosts } from "@/lib/blog-query"
 import { cn } from "@/lib/utils"
 
 export const siteNav = [
@@ -60,7 +62,17 @@ export function SiteHeader({
   previewVersion?: string
 }) {
   const pathname = usePathname()
+  const router = useRouter()
+  const queryClient = useQueryClient()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  function prefetchBlog() {
+    void queryClient.prefetchQuery({
+      queryKey: BLOG_POSTS_QUERY_KEY,
+      queryFn: fetchBlogPosts,
+    })
+    router.prefetch("/blog")
+  }
 
   useEffect(() => {
     if (!menuOpen) return
@@ -85,6 +97,7 @@ export function SiteHeader({
           <ul className="flex items-center gap-1">
             {siteNav.map((link) => {
               const active = isActivePath(pathname, link.href)
+              const isBlogLink = link.href === "/blog"
 
               return (
                 <li key={link.href}>
@@ -92,6 +105,8 @@ export function SiteHeader({
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noreferrer" : undefined}
+                    onMouseEnter={isBlogLink ? prefetchBlog : undefined}
+                    onFocus={isBlogLink ? prefetchBlog : undefined}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "inline-flex h-9 items-center rounded-3xl px-3.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
@@ -243,6 +258,7 @@ export function SiteHeader({
             <ul className="mx-auto flex w-full max-w-[1920px] flex-col gap-0.5 px-4 py-3 sm:px-6">
               {siteNav.map((link) => {
                 const active = isActivePath(pathname, link.href)
+                const isBlogLink = link.href === "/blog"
 
                 return (
                   <li key={link.href}>
@@ -250,6 +266,8 @@ export function SiteHeader({
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer" : undefined}
+                      onMouseEnter={isBlogLink ? prefetchBlog : undefined}
+                      onFocus={isBlogLink ? prefetchBlog : undefined}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={cn(
