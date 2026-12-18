@@ -68,7 +68,7 @@ export async function generateMetadata({
     return { title: "Post not found", robots: { index: false, follow: false } }
   }
 
-  const description = `Read ${topic.title} on the openql blog.`
+  const description = `Read ${topic.title} on the OpenQL blog.`
 
   return {
     title: topic.title,
@@ -118,7 +118,7 @@ export default async function BlogPostPage({
     },
     publisher: {
       "@type": "Organization",
-      name: "openql",
+      name: "OpenQL",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/web-app-manifest-512x512.png`,

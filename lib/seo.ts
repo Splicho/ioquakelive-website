@@ -2,9 +2,9 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://openql.net"
 ).replace(/\/$/, "")
 
-export const SITE_NAME = "openql"
+export const SITE_NAME = "OpenQL"
 
-export const SITE_TITLE = "openql | Open-source Quake Live"
+export const SITE_TITLE = "OpenQL | Open-source Quake Live"
 
 export const SITE_DESCRIPTION =
   "An open-source implementation of Quake Live build 1069, built on the ioquake3 engine. New renderers, modern graphics and in-game updates."
@@ -23,5 +23,5 @@ export const OG_IMAGE = {
   url: "/images/background/hero-bg.jpg",
   width: 1920,
   height: 1080,
-  alt: "openql",
+  alt: "OpenQL",
 }

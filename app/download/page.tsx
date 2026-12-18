@@ -14,22 +14,22 @@ import { OG_IMAGE, SITE_NAME } from "@/lib/seo"
 export const metadata: Metadata = {
   title: "Download",
   description:
-    "Download the latest stable openql build or the latest preview for Windows, macOS and Linux.",
+    "Download the latest stable OpenQL build or the latest preview for Windows, macOS and Linux.",
   alternates: { canonical: "/download" },
   openGraph: {
     type: "website",
     url: "/download",
     siteName: SITE_NAME,
-    title: "Download openql",
+    title: "Download OpenQL",
     description:
-      "Download the latest stable openql build or the latest preview for Windows, macOS and Linux.",
+      "Download the latest stable OpenQL build or the latest preview for Windows, macOS and Linux.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Download openql",
+    title: "Download OpenQL",
     description:
-      "Download the latest stable openql build or the latest preview for Windows, macOS and Linux.",
+      "Download the latest stable OpenQL build or the latest preview for Windows, macOS and Linux.",
     images: [OG_IMAGE.url],
   },
 }

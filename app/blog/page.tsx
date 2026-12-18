@@ -5,20 +5,20 @@ import { OG_IMAGE, SITE_NAME } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Project announcements and updates from the openql team.",
+  description: "Project announcements and updates from the OpenQL team.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     url: "/blog",
     siteName: SITE_NAME,
-    title: "openql announcements",
-    description: "Project announcements and updates from the openql team.",
+    title: "OpenQL announcements",
+    description: "Project announcements and updates from the OpenQL team.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "openql announcements",
-    description: "Project announcements and updates from the openql team.",
+    title: "OpenQL announcements",
+    description: "Project announcements and updates from the OpenQL team.",
     images: [OG_IMAGE.url],
   },
 }

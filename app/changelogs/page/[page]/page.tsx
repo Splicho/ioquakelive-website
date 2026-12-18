@@ -10,7 +10,7 @@ import {
 import { OG_IMAGE, SITE_NAME } from "@/lib/seo"
 
 const description =
-  "Every openql release, with the fixes, features and changes that shipped in it."
+  "Every OpenQL release, with the fixes, features and changes that shipped in it."
 
 export async function generateMetadata({
   params,
@@ -43,13 +43,13 @@ export async function generateMetadata({
       type: "website",
       url: `/changelogs/page/${pageNumber}`,
       siteName: SITE_NAME,
-      title: `openql changelog, page ${pageNumber}`,
+      title: `OpenQL changelog, page ${pageNumber}`,
       description,
       images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: `openql changelog, page ${pageNumber}`,
+      title: `OpenQL changelog, page ${pageNumber}`,
       description,
       images: [OG_IMAGE.url],
     },
