@@ -25,22 +25,13 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <section className="mx-auto w-full max-w-[1920px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-      <div className="flex max-w-2xl flex-col gap-4">
-        <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-[#309bff]"
-          />
-          Blog
-        </p>
-
-        <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
-          Project announcements.
+    <section className="mx-auto w-full max-w-[1920px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-10 lg:pt-20 lg:pb-28">
+      <div className="max-w-4xl">
+        <h1 className="text-4xl leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
+          OpenQL blog
         </h1>
-
-        <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          Updates and announcements from the openql team.
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+          Project announcements and updates from the OpenQL team.
         </p>
       </div>
 

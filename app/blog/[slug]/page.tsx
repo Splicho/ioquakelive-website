@@ -3,8 +3,6 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { LinkButton } from "@/components/ui/button"
 import { BlogPostBody } from "@/components/blog-post-body"
 import { cleanDiscourseHtml } from "@/lib/blog-html"
 import { EXCLUDED_BLOG_TOPIC_IDS } from "@/lib/blog"
@@ -50,14 +48,6 @@ async function getTopic(slug: string): Promise<DiscourseTopic | null> {
   } catch {
     return null
   }
-}
-
-function avatarUrl(template?: string) {
-  if (!template) return null
-
-  return template.startsWith("http")
-    ? template.replace("{size}", "96")
-    : `${DISCOURSE_URL}${template.replace("{size}", "96")}`
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -115,8 +105,6 @@ export default async function BlogPostPage({
 
   if (!post) notFound()
 
-  const avatar = avatarUrl(post.avatar_template)
-
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -141,7 +129,7 @@ export default async function BlogPostPage({
   }
 
   return (
-    <article className="mx-auto w-full max-w-[1920px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+    <article className="mx-auto w-full max-w-[1920px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-10 lg:pt-20 lg:pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -152,43 +140,35 @@ export default async function BlogPostPage({
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/blog"
-            className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-10 w-fit items-center gap-2 rounded-sm text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
             Blog
           </Link>
 
-          <LinkButton
+          <a
             href={`${DISCOURSE_URL}/t/${topic.slug}/${topic.id}`}
             target="_blank"
             rel="noreferrer"
-            variant="secondary"
-            size="sm"
-            className="h-9 shrink-0"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium underline decoration-foreground/35 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             View on community
-            <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-          </LinkButton>
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
         </div>
 
         <header className="flex flex-col gap-4">
-          <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            {dateFormatter.format(new Date(topic.created_at))}
-          </p>
-
-          <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
-            {topic.title}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-            <Avatar size="sm">
-              <AvatarImage src={avatar ?? undefined} alt="" />
-              <AvatarFallback>
-                {post.username.slice(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+            <time dateTime={topic.created_at} className="tabular-nums">
+              {dateFormatter.format(new Date(topic.created_at))}
+            </time>
+            <span aria-hidden="true">·</span>
             <span>{post.username}</span>
           </div>
+
+          <h1 className="text-4xl leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
+            {topic.title}
+          </h1>
         </header>
 
         <BlogPostBody html={cleanDiscourseHtml(post.cooked)} />

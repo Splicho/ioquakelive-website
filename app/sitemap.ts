@@ -3,8 +3,7 @@ import type { MetadataRoute } from "next"
 import { EXCLUDED_BLOG_TOPIC_IDS } from "@/lib/blog"
 import { SITE_URL } from "@/lib/seo"
 
-const DISCOURSE_CATEGORY_URL =
-  "https://community.openql.net/c/5/l/latest.json"
+const DISCOURSE_CATEGORY_URL = "https://community.openql.net/c/5/l/latest.json"
 
 type DiscourseTopic = {
   id: number
@@ -51,6 +50,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${SITE_URL}/features`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/download`,

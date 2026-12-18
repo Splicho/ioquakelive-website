@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist_Mono, Inter } from "next/font/google"
-import localFont from "next/font/local"
+import { Geist } from "next/font/google"
 
 import "./globals.css"
 import { QueryProvider } from "@/components/query-provider"
@@ -22,20 +21,9 @@ import {
 } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
-
-// Clash Display is used for headings only. The variable file carries the full
-// 200-700 weight axis, so heading weight is a design choice rather than a file.
-const clashDisplay = localFont({
-  src: "./fonts/ClashDisplay-Variable.woff2",
-  variable: "--font-clash",
-  weight: "200 700",
-  display: "swap",
-})
-
-const fontMono = Geist_Mono({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist",
 })
 
 export const metadata: Metadata = {
@@ -94,7 +82,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: light)", color: "oklch(0.89 0 0)" },
     { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
   ],
 }
@@ -142,13 +130,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        fontMono.variable,
-        "font-sans",
-        inter.variable,
-        clashDisplay.variable
-      )}
+      className={cn("font-sans antialiased", geist.variable)}
     >
       <body>
         <script
@@ -160,11 +142,12 @@ export default async function RootLayout({
         <ThemeProvider>
           <QueryProvider>
             <div className="flex min-h-svh flex-col">
-      <SiteHeader
-        downloads={downloads}
-        previewDownloads={previewDownloads}
-        previewVersion={preview?.tag_name}
-      />
+              <SiteHeader
+                downloads={downloads}
+                previewDownloads={previewDownloads}
+                stableVersion={release?.tag_name ?? null}
+                previewVersion={preview?.tag_name ?? null}
+              />
               <main className="flex-1">{children}</main>
               <SiteFooter />
             </div>

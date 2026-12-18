@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
 
 import { SiteLogo } from "@/components/site-logo"
 
@@ -22,102 +21,42 @@ const partners = [
     width: 150,
     height: 150,
   },
-]
+] as const
 
-type FooterLink = { label: string; href: string; external?: boolean }
+const footerLinks = [
+  { label: "features", href: "/features" },
+  { label: "download", href: "/download" },
+  { label: "github", href: REPO_URL, external: true },
+  { label: "community", href: COMMUNITY_URL, external: true },
+] as const
 
-const footerLinks: { title: string; links: FooterLink[] }[] = [
-  {
-    title: "Project",
-    links: [
-      { label: "Features", href: "/features" },
-      { label: "Download", href: "/download" },
-      { label: "Changelogs", href: "/changelogs" },
-      { label: "Blog", href: "/blog" },
-      { label: "FAQ", href: "/#faq" },
-    ],
-  },
-  {
-    title: "Community",
-    links: [{ label: "Community", href: COMMUNITY_URL, external: true }],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Releases", href: `${REPO_URL}/releases`, external: true },
-      { label: "Issues", href: `${REPO_URL}/issues`, external: true },
-      {
-        label: "License",
-        href: `${REPO_URL}/blob/main/COPYING.txt`,
-        external: true,
-      },
-    ],
-  },
-]
+const footerLinkClass =
+  "inline-flex min-h-10 items-center rounded-sm text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
 
 export function SiteFooter() {
   return (
-    <footer className="w-full border-t border-border/70 bg-background">
+    <footer className="w-full bg-background">
       <div className="mx-auto w-full max-w-[1920px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col gap-12 py-14 lg:flex-row lg:justify-between lg:gap-20 lg:py-20">
-          <div className="flex max-w-sm flex-col gap-4">
-            <SiteLogo showWordmark />
-
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              An open-source implementation of Quake Live build 1069, built on
-              the ioquake3 engine.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground"
-              >
-                GitHub
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-8">
-            {footerLinks.map((group) => (
-              <div key={group.title} className="flex flex-col gap-3">
-                <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                  {group.title}
-                </p>
-                <ul className="flex flex-col gap-2.5">
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        target={link.external ? "_blank" : undefined}
-                        rel={link.external ? "noreferrer" : undefined}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="flex flex-col items-center gap-3 text-center">
-              <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                Partners
+        <div className="border-t border-foreground/20 py-10 lg:py-12">
+          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+            <div className="flex max-w-sm flex-col gap-4">
+              <SiteLogo showWordmark />
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                An open-source Quake Live client built on ioquake3.
               </p>
-              <ul className="flex flex-col items-center gap-3">
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">Partners</h2>
+              <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
                 {partners.map((partner) => (
                   <li key={partner.href}>
                     <a
                       href={partner.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={partner.label}
                       title={partner.label}
-                      className="block transition-opacity hover:opacity-80"
+                      className="inline-flex min-h-11 items-center gap-2.5 rounded-sm text-sm font-medium text-foreground outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       <Image
                         src={partner.logo}
@@ -125,22 +64,46 @@ export function SiteFooter() {
                         width={partner.width}
                         height={partner.height}
                         loading="lazy"
-                        className="size-6 object-contain"
+                        className="size-7 object-contain"
                       />
+                      {partner.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-2 border-t border-border/70 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} OpenQL. Source code under GPL-2.0.</p>
-          <p>
-            Quake Live and its assets belong to id Software. Not affiliated with
-            id Software.
-          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+              © {new Date().getFullYear()} OpenQL. Source code under GPL-2.0.
+              Quake Live and its assets belong to id Software; this project is
+              not affiliated with id Software.
+            </p>
+
+            <nav
+              aria-label="Footer"
+              className="flex flex-wrap items-center gap-x-5 gap-y-0"
+            >
+              {footerLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  target={
+                    "external" in link && link.external ? "_blank" : undefined
+                  }
+                  rel={
+                    "external" in link && link.external
+                      ? "noreferrer"
+                      : undefined
+                  }
+                  className={footerLinkClass}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

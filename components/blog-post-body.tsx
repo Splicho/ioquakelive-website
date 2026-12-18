@@ -69,7 +69,7 @@ export function BlogPostBody({ html }: { html: string }) {
     <>
       <div
         ref={containerRef}
-        className="typeset max-w-[42em] border-t border-border/70 pt-8"
+        className="typeset max-w-[42em]"
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         dangerouslySetInnerHTML={{ __html: html }}

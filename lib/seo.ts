@@ -7,7 +7,7 @@ export const SITE_NAME = "openql"
 export const SITE_TITLE = "openql | Open-source Quake Live"
 
 export const SITE_DESCRIPTION =
-  "An open-source implementation of Quake Live build 1069, built on the ioquake3 engine. Vulkan and OpenGL renderers, uncapped FPS and in-game updates."
+  "An open-source implementation of Quake Live build 1069, built on the ioquake3 engine. New renderers, modern graphics and in-game updates."
 
 export const SITE_KEYWORDS = [
   "openql",

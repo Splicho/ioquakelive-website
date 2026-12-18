@@ -273,10 +273,8 @@
 
     /* Inline code. */
     &:where(:not(pre) > code) {
-      background-color: var(
-        --color-muted,
-        color-mix(in oklab, currentColor 8%, transparent)
-      );
+      background-color: var(--color-foreground, currentColor);
+      color: var(--color-background, white);
       font-family: var(--typeset-font-mono);
       font-size: 0.85em;
       border-radius: min(calc(var(--radius, 0.5em) * 0.6), 0.35em);
@@ -285,10 +283,8 @@
 
     /* Code blocks. */
     &:where(pre) {
-      background-color: var(
-        --color-muted,
-        color-mix(in oklab, currentColor 8%, transparent)
-      );
+      background-color: var(--color-foreground, currentColor);
+      color: var(--color-background, white);
       font-family: var(--typeset-font-mono);
       font-size: 0.875em;
       line-height: 1.5;

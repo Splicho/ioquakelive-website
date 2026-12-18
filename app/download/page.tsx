@@ -2,13 +2,6 @@ import type { Metadata } from "next"
 import { ArrowUpRight, Download as DownloadIcon } from "lucide-react"
 
 import { LinkButton } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Linux, MacOS, Windows } from "@/components/ui/icon"
 import {
   getLatestPrerelease,
@@ -104,30 +97,42 @@ function buildPlatforms(assets: ReleaseAsset[]): Platform[] {
   ]
 }
 
-function AssetRow({ asset }: { asset: ReleaseAsset }) {
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-background p-3">
-      <div className="flex min-w-0 flex-col">
-        <span className="text-sm font-medium">{archLabel(asset.name)}</span>
-        <span className="truncate text-xs text-muted-foreground">
-          {formatSize(asset.size)} · {assetExtension(asset.name)}
-        </span>
-      </div>
+function AssetLinks({ assets }: { assets: ReleaseAsset[] }) {
+  if (assets.length === 0) {
+    return (
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        No prebuilt build in this release.
+      </p>
+    )
+  }
 
-      <LinkButton
-        href={asset.browser_download_url}
-        variant="secondary"
-        size="sm"
-        className="h-8 shrink-0 px-3"
-      >
-        <DownloadIcon data-icon="inline-start" aria-hidden="true" />
-        Download
-      </LinkButton>
-    </div>
+  return (
+    <ul className="mt-3 flex flex-col">
+      {assets.map((asset) => (
+        <li key={asset.name} className="border-t border-foreground/10">
+          <LinkButton
+            href={asset.browser_download_url}
+            variant="ghost"
+            size="lg"
+            className="h-auto min-h-11 w-full justify-between gap-4 px-2.5! py-2.5 text-left whitespace-normal hover:bg-foreground hover:text-background"
+          >
+            <span className="flex min-w-0 flex-col">
+              <span className="text-sm font-medium">
+                {archLabel(asset.name)}
+              </span>
+              <span className="text-xs text-muted-foreground group-hover/button:text-background/70">
+                {formatSize(asset.size)} · {assetExtension(asset.name)}
+              </span>
+            </span>
+            <DownloadIcon data-icon="inline-end" aria-hidden="true" />
+          </LinkButton>
+        </li>
+      ))}
+    </ul>
   )
 }
 
-function PlatformCards({
+function PlatformDownloads({
   platforms,
   preview,
 }: {
@@ -135,61 +140,50 @@ function PlatformCards({
   preview: PreviewDownloads
 }) {
   return (
-    <div className="mt-10 grid gap-4 lg:grid-cols-3">
+    <div className="mt-10 grid max-w-5xl gap-x-10 gap-y-10 lg:mt-14 lg:grid-cols-3">
       {platforms.map((platform) => {
         const Icon = platform.icon
         const previewAssets =
-          preview?.platforms.find((item) => item.id === platform.id)?.assets ?? []
+          preview?.platforms.find((item) => item.id === platform.id)?.assets ??
+          []
 
         return (
-          <Card key={platform.id} className="h-full rounded-3xl">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-muted/60 ring-1 ring-border/60">
-                  <Icon aria-hidden="true" className="size-5 text-[#309bff]" />
-                </span>
-                <div className="flex flex-col gap-0.5">
-                  <CardTitle className="text-lg">{platform.label}</CardTitle>
-                  <CardDescription>{platform.note}</CardDescription>
+          <section
+            key={platform.id}
+            className="border-t border-foreground/20 pt-4"
+          >
+            <div className="flex items-center gap-2">
+              <Icon
+                aria-hidden="true"
+                className="size-4 text-muted-foreground"
+              />
+              <h2 className="text-lg font-semibold tracking-tight">
+                {platform.label}
+              </h2>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {platform.note}
+            </p>
+
+            <AssetLinks assets={platform.assets} />
+
+            {preview && previewAssets.length > 0 ? (
+              <div className="mt-5 border-t border-foreground/20 pt-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-sm font-medium">Preview (beta)</h3>
+                  <a
+                    href={preview.htmlUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-sm text-xs text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  >
+                    {preview.tag}
+                  </a>
                 </div>
+                <AssetLinks assets={previewAssets} />
               </div>
-            </CardHeader>
-
-            <CardContent className="flex flex-col gap-2">
-              {platform.assets.length > 0 ? (
-                platform.assets.map((asset) => (
-                  <AssetRow key={asset.name} asset={asset} />
-                ))
-              ) : (
-                <div className="rounded-2xl border border-dashed border-border/70 p-4 text-sm leading-relaxed text-muted-foreground">
-                  No prebuilt build in this release.
-                </div>
-              )}
-
-              {preview && previewAssets.length > 0 ? (
-                <div className="mt-2 flex flex-col gap-2 border-t border-border/70 pt-3">
-                  <p className="flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                    <span
-                      aria-hidden="true"
-                      className="size-1.5 rounded-full bg-amber-400"
-                    />
-                    Preview
-                    <a
-                      href={preview.htmlUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="normal-case tracking-normal underline-offset-4 hover:underline"
-                    >
-                      {preview.tag}
-                    </a>
-                  </p>
-                  {previewAssets.map((asset) => (
-                    <AssetRow key={asset.name} asset={asset} />
-                  ))}
-                </div>
-              ) : null}
-            </CardContent>
-          </Card>
+            ) : null}
+          </section>
         )
       })}
     </div>
@@ -204,19 +198,12 @@ export default async function DownloadPage() {
 
   if (!release) {
     return (
-      <section className="mx-auto w-full max-w-[1920px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-        <div className="flex max-w-2xl flex-col gap-4">
-          <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-[#309bff]"
-            />
-            Download
-          </p>
-          <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
-            Couldn&apos;t load the latest release.
+      <section className="mx-auto w-full max-w-[1920px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-10 lg:pt-20 lg:pb-28">
+        <div className="max-w-4xl">
+          <h1 className="text-4xl leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
+            Download OpenQL
           </h1>
-          <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
             GitHub didn&apos;t respond. You can still grab a build directly from
             the releases page.
           </p>
@@ -224,9 +211,8 @@ export default async function DownloadPage() {
             href={RELEASES_URL}
             target="_blank"
             rel="noreferrer"
-            variant="gradient"
             size="lg"
-            className="mt-2 h-10 w-fit px-4"
+            className="mt-6 h-11 px-4"
           >
             View releases on GitHub
             <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
@@ -246,27 +232,17 @@ export default async function DownloadPage() {
     : null
 
   return (
-    <section className="mx-auto w-full max-w-[1920px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-      <div className="flex max-w-2xl flex-col gap-4">
-        <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-[#309bff]"
-          />
-          Download
-        </p>
-
-        <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
-          Get openql.
+    <section className="mx-auto w-full max-w-[1920px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-10 lg:pt-20 lg:pb-28">
+      <div className="max-w-4xl">
+        <h1 className="text-4xl leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
+          Download OpenQL
         </h1>
-
-        <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          Download the latest stable build for Windows, macOS and Linux. Each
-          card also lists the latest preview build below the stable one.
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+          Latest stable and preview builds for Windows, macOS and Linux.
         </p>
       </div>
 
-      <PlatformCards platforms={platforms} preview={previewDownloads} />
+      <PlatformDownloads platforms={platforms} preview={previewDownloads} />
     </section>
   )
 }

@@ -1,7 +1,7 @@
-import { ExternalLink } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { LinkButton } from "@/components/ui/button"
 
 type GithubContributor = {
   id: number
@@ -38,41 +38,42 @@ async function getContributors(): Promise<GithubContributor[]> {
 export async function Contributors() {
   const contributors = await getContributors()
 
-  if (contributors.length === 0) return null
-
   return (
     <section
       id="contributors"
-      className="mx-auto w-full max-w-[1920px] scroll-mt-24 bg-surface"
+      aria-labelledby="contributors-heading"
+      className="mt-12 max-w-4xl scroll-mt-24 border-t border-foreground/20 pt-6 sm:mt-14"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 py-16 text-center sm:px-6 lg:py-24">
-        <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-[#309bff]"
-          />
-          Contributors
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <h2 id="contributors-heading" className="text-sm font-semibold">
+            Contributors
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            People who have contributed to OpenQL on GitHub.
+          </p>
+        </div>
 
-        <h2 className="font-heading text-3xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-          Built by the community.
-        </h2>
+        <Link
+          href="/features"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium underline decoration-foreground/35 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          OpenQL features
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
 
-        <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          openql is open source. Everyone who has committed to the
-          repository, past and present.
-        </p>
-
-        <ul className="flex flex-wrap justify-center gap-2.5">
+      {contributors.length > 0 ? (
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-0.5">
           {contributors.map((contributor) => (
             <li key={contributor.id}>
               <a
                 href={contributor.html_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full border border-border/70 bg-background py-1.5 pr-4 pl-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="inline-flex min-h-10 items-center gap-2 rounded-sm text-sm font-medium underline decoration-foreground/35 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <Avatar>
+                <Avatar size="sm">
                   <AvatarImage
                     src={contributor.avatar_url}
                     alt=""
@@ -87,19 +88,20 @@ export async function Contributors() {
             </li>
           ))}
         </ul>
-
-        <LinkButton
-          href={`${REPO_URL}/graphs/contributors`}
-          target="_blank"
-          rel="noreferrer"
-          variant="secondary"
-          size="lg"
-          className="h-11 px-5"
-        >
-          Contribute on GitHub
-          <ExternalLink data-icon="inline-end" aria-hidden="true" />
-        </LinkButton>
-      </div>
+      ) : (
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          The contributor list couldn&apos;t be loaded.{" "}
+          <a
+            href={`${REPO_URL}/graphs/contributors`}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-sm font-medium text-foreground underline decoration-foreground/35 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            View contributors on GitHub
+          </a>
+          .
+        </p>
+      )}
     </section>
   )
 }
