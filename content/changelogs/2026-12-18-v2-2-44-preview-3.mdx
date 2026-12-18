@@ -1,0 +1,22 @@
+---
+title: "Preview 3 fixes crosshair 11 and adds enemy weapon brightness"
+date: "2026-12-18"
+version: "v2.2.44-preview-3"
+summary: "Crosshair 11 keeps its black border with bilinear and trilinear filtering. A new slider lets you dim fullbright enemy guns without changing your own weapon."
+---
+
+## Crosshair 11
+
+The colored center of crosshair 11 could spread into the translucent black border. OpenGL 1, OpenGL 2 and Vulkan now use nearest filtering for this stock crosshair at every size, preserving its original pixel shape.
+
+Select `cg_drawCrosshair 11` and keep your usual `cg_crosshairSize` and `r_textureMode`. Other crosshairs, custom replacements and world textures keep their existing filtering. [View the crosshair fix](https://github.com/Splicho/openql/commit/b9b0431a3e0fc014efe11db8dce9252e5cc331b1).
+
+## Enemy weapon brightness
+
+Find **Enemy Weapon Brightness** directly below **Gun Skin** in **Settings → Weapons**. The slider changes the brightness of fullbright enemy guns and barrels. Your own weapon, teammates’ weapons and map pickups stay unchanged.
+
+- To enable fullbright weapons for enemies only, use `cg_drawBrightWeapons 4`. Use `5` for yourself and enemies. If you already use a custom combination, include bit `4` for enemies.
+- Try `cg_enemyWeaponBrightness 0.5` for half brightness. The setting is saved and ranges from `0` (black) to `1` (original brightness, the default).
+- **Gun Skin** (`cg_gunSkin`) still controls your own first-person weapon independently.
+
+[View the brightness change](https://github.com/Splicho/openql/commit/828471460694b5727b2c6c3ab0738a814a89831c) · [Download Preview 3 for Windows or Linux](https://github.com/Splicho/openql/releases/tag/v2.2.44-preview-3)
